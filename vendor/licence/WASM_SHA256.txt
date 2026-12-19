@@ -1,0 +1,1 @@
+9262aac41117e3a198e5c857f2a11e6b1190ff2baa59da13f325c66a9f594e7f  scalarpsi_licence_bg.wasm

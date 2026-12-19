@@ -1,0 +1,12 @@
+{
+  "name": "scalarpsi",
+  "owner": { "name": "Scalar Psi Project", "email": "legal@scalarpsi.com" },
+  "metadata": { "description": "Scalar Ψ plugins for Claude" },
+  "plugins": [
+    {
+      "name": "scalarpsi",
+      "source": "./",
+      "description": "Encrypt, decrypt and inspect .scalar files locally, with post-quantum recipient keys and passphrases kept out of the chat."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/dist/mcpb-manifest.schema.json",
+  "manifest_version": "0.3",
+  "name": "scalarpsi",
+  "display_name": "Scalar Ψ",
+  "version": "0.1.0",
+  "description": "Encrypt, decrypt and inspect .scalar files on your own computer, with passphrases typed into a dialog on your screen, never into the chat.",
+  "long_description": "Scalar Ψ runs the Scalar Ψ v3 encryption core (Rust, compiled to WebAssembly, hash-pinned and self-tested at start) on your computer. Claude can encrypt a file for someone's post-quantum public key (X-Wing or ML-KEM-1024) without any secret, encrypt with a passphrase you type into a system dialog, decrypt into a new owner-only file without the contents entering the chat, check files, and create recipient keys. It reads and writes only inside the folder you choose, never overwrites a file, and makes no network connections. Free plan: opening files is unlimited, and 100 new encrypted files a month. A Scalar Ψ licence removes the limit and adds ML-KEM-1024 files. Status: tested build, not yet independently audited. Patent pending, US App. No. 64/059,286.",
+  "author": {
+    "name": "Scalar Psi Project",
+    "email": "legal@scalarpsi.com",
+    "url": "https://scalarpsi.com"
+  },
+  "homepage": "https://scalarpsi.com",
+  "documentation": "https://scalarpsi.com/docs/",
+  "support": "https://scalarpsi.com/security/disclosure/",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/skyaerialfilms/scalarpsi-claude"
+  },
+  "license": "LicenseRef-ScalarPsi-Connector",
+  "keywords": [
+    "encryption",
+    "post-quantum",
+    "ml-kem",
+    "x-wing",
+    "files",
+    "security"
+  ],
+  "privacy_policies": [
+    "https://scalarpsi.com/privacy/"
+  ],
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.mjs",
+        "${user_config.allowed_folders}"
+      ],
+      "env": {
+        "SCALARPSI_PASSPHRASE": "${user_config.saved_passphrase}",
+        "SCALARPSI_LICENCE": "${user_config.licence}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "inspect_scalar_file",
+      "description": "Say what a file is from its public header: format version, mode, rounds, recipient fingerprint. Decrypts nothing."
+    },
+    {
+      "name": "encrypt_file",
+      "description": "Encrypt a file into a new .scalar v3 file, for a recipient's public key or with a passphrase from a dialog."
+    },
+    {
+      "name": "decrypt_file",
+      "description": "Decrypt a .scalar file (v3 or older) into a new owner-only file. Never returns the contents."
+    },
+    {
+      "name": "verify_scalar_file",
+      "description": "Check that a file opens and its TQH-12 seal matches, without writing anything."
+    },
+    {
+      "name": "create_recipient_key",
+      "description": "Create a post-quantum recipient key; the private part goes into a passphrase-protected key file."
+    },
+    {
+      "name": "show_public_key",
+      "description": "Check a public key or show the one for your key file, with its 28-digit fingerprint."
+    },
+    {
+      "name": "scalar_format_info",
+      "description": "Show the format parameters, the core's pinned hash and self-test results, and the allowed folders."
+    }
+  ],
+  "tools_generated": false,
+  "prompts_generated": false,
+  "user_config": {
+    "allowed_folders": {
+      "type": "directory",
+      "title": "Folders Scalar Ψ may use",
+      "description": "Files are read from and written to these folders only.",
+      "multiple": true,
+      "required": true,
+      "default": [
+        "${DOCUMENTS}"
+      ]
+    },
+    "saved_passphrase": {
+      "type": "string",
+      "title": "Saved passphrase (optional)",
+      "description": "Optional. Lets Claude use this passphrase without asking each time. Stored in the system keychain, never in the chat. Leave empty to be asked in a dialog every time.",
+      "sensitive": true,
+      "required": false
+    },
+    "licence": {
+      "type": "string",
+      "title": "Scalar Ψ licence (optional)",
+      "description": "Paste the licence key you received after buying a plan, to encrypt without the free plan's limit. Checked offline and stored in the system keychain. Opening files never needs a licence.",
+      "sensitive": true,
+      "required": false
+    }
+  },
+  "compatibility": {
+    "claude_desktop": ">=0.10.0",
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}

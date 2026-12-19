@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "scalarpsi",
+  "displayName": "Scalar Ψ",
+  "version": "0.1.0",
+  "description": "Encrypt, decrypt and inspect .scalar files on your own computer: post-quantum recipient keys (X-Wing, ML-KEM-1024) and passphrase files, with passphrases typed into a dialog on your screen, never into the chat.",
+  "author": {
+    "name": "Scalar Psi Project",
+    "email": "legal@scalarpsi.com",
+    "url": "https://scalarpsi.com"
+  },
+  "homepage": "https://scalarpsi.com/docs/",
+  "repository": "https://github.com/skyaerialfilms/scalarpsi-claude",
+  "license": "LicenseRef-ScalarPsi-Connector",
+  "keywords": [
+    "encryption",
+    "post-quantum",
+    "ml-kem",
+    "x-wing",
+    "files",
+    "security",
+    "scalar"
+  ],
+  "icon": "./icon.png",
+  "documentationUrl": "https://scalarpsi.com/docs/",
+  "supportUrl": "https://scalarpsi.com/security/disclosure/",
+  "privacyPolicyUrl": "https://scalarpsi.com/privacy/",
+  "network": {
+    "hosts": []
+  },
+  "mcpServers": {
+    "scalarpsi": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/server/index.mjs"
+      ],
+      "env": {
+        "SCALARPSI_ROOTS": "${user_config.allowed_folder}",
+        "SCALARPSI_PASSPHRASE": "${user_config.saved_passphrase}",
+        "SCALARPSI_LICENCE": "${user_config.licence}"
+      }
+    }
+  },
+  "userConfig": {
+    "allowed_folder": {
+      "type": "directory",
+      "title": "Folder Scalar Ψ may use",
+      "description": "Files are read from and written to this folder only. Leave empty to use the current project folder.",
+      "required": false
+    },
+    "saved_passphrase": {
+      "type": "string",
+      "title": "Saved passphrase (optional)",
+      "description": "Optional. Lets Claude use this passphrase without asking you each time (passphrase source \"env\"). Stored in the system credential store, never in the chat. Leave empty to be asked in a dialog every time.",
+      "sensitive": true,
+      "required": false
+    },
+    "licence": {
+      "type": "string",
+      "title": "Scalar Ψ licence (optional)",
+      "description": "Paste the licence key you received after buying a plan, to encrypt without the free plan's limit. Checked offline; stored in the system credential store. Opening files never needs a licence.",
+      "sensitive": true,
+      "required": false
+    }
+  }
+}

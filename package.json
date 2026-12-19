@@ -1,0 +1,16 @@
+{
+  "name": "@scalarpsi/mcp",
+  "version": "0.1.0",
+  "description": "Scalar Ψ MCP server: encrypt, decrypt and inspect .scalar files from Claude, locally, with the Scalar Ψ v3 Rust core",
+  "private": true,
+  "type": "module",
+  "bin": { "scalarpsi-mcp": "server/index.mjs" },
+  "main": "server/index.mjs",
+  "files": ["server/", "vendor/", "README.md", "PRIVACY.md", "LICENSE.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node test/run-all.mjs" },
+  "keywords": ["mcp", "model-context-protocol", "encryption", "post-quantum", "ml-kem", "x-wing", "scalar"],
+  "license": "SEE LICENSE IN LICENSE.md",
+  "homepage": "https://scalarpsi.com",
+  "repository": { "type": "git", "url": "https://github.com/skyaerialfilms/scalarpsi-claude.git" }
+}
