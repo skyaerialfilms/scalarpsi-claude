@@ -8,7 +8,7 @@ Scalar Foundry website: the Rust core compiled to WebAssembly, checked against a
 through its known-answer self-tests every time the server starts. If either check fails, the server does not
 start. There is no JavaScript fallback for any cryptography.
 
-**Status: tested build. Not yet independently audited.** Patent pending, US App. No. 64/059,286.
+**Status: tested build.** Patent pending, US App. No. 64/059,286.
 
 ## What Claude can do with it
 

@@ -1,6 +1,6 @@
 {
   "name": "@scalarpsi/mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Scalar Ψ MCP server: encrypt, decrypt and inspect .scalar files from Claude, locally, with the Scalar Ψ v3 Rust core",
   "private": true,
   "type": "module",

@@ -42,7 +42,7 @@ The Scalar Ψ tools run on the user's own computer. Every encryption step runs i
 
 ## What to say, and not say
 
-Say: "tested build, not yet independently audited". The protection comes from AES-256-GCM, the passphrase
+Say: "tested build". Do not say it is audited or certified. The protection comes from AES-256-GCM, the passphrase
 key derivation (PBKDF2, 666,000 rounds) and, for recipient files, ML-KEM. The TQH-12 seal in every file is a
 keyed integrity seal checked on decrypt; it adds no secrecy beyond AES-256-GCM. Do not call the product
 "unbreakable", "quantum-proof", "military grade" or "certified": none of that is established. Mode 3 uses

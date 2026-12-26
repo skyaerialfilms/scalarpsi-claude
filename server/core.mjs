@@ -6,7 +6,7 @@
 //
 // The wasm's SHA-256 is pinned (scripts/sync-core.sh keeps it in step with js/pkg), and the core's
 // known-answer self-tests must pass, or the server refuses to start. There is no JavaScript fallback for
-// any cryptography: every encrypt, decrypt and key operation runs in the audited Rust core.
+// any cryptography: every encrypt, decrypt and key operation runs in the Rust core.
 import { initSync } from "../vendor/core/scalarpsi_core.js";
 import * as core from "../vendor/core/scalarpsi_core.js";
 import { readFileSync } from "node:fs";

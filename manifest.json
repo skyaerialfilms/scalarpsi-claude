@@ -3,9 +3,9 @@
   "manifest_version": "0.3",
   "name": "scalarpsi",
   "display_name": "Scalar Ψ",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encrypt, decrypt and inspect .scalar files on your own computer, with passphrases typed into a dialog on your screen, never into the chat.",
-  "long_description": "Scalar Ψ runs the Scalar Ψ v3 encryption core (Rust, compiled to WebAssembly, hash-pinned and self-tested at start) on your computer. Claude can encrypt a file for someone's post-quantum public key (X-Wing or ML-KEM-1024) without any secret, encrypt with a passphrase you type into a system dialog, decrypt into a new owner-only file without the contents entering the chat, check files, and create recipient keys. It reads and writes only inside the folder you choose, never overwrites a file, and makes no network connections. Free plan: opening files is unlimited, and 100 new encrypted files a month. A Scalar Ψ licence removes the limit and adds ML-KEM-1024 files. Status: tested build, not yet independently audited. Patent pending, US App. No. 64/059,286.",
+  "long_description": "Scalar Ψ runs the Scalar Ψ v3 encryption core (Rust, compiled to WebAssembly, hash-pinned and self-tested at start) on your computer. Claude can encrypt a file for someone's post-quantum public key (X-Wing or ML-KEM-1024) without any secret, encrypt with a passphrase you type into a system dialog, decrypt into a new owner-only file without the contents entering the chat, check files, and create recipient keys. It reads and writes only inside the folder you choose, never overwrites a file, and makes no network connections. Free plan: opening files is unlimited, and 100 new encrypted files a month. A Scalar Ψ licence removes the limit and adds ML-KEM-1024 files. Status: tested build. Patent pending, US App. No. 64/059,286.",
   "author": {
     "name": "Scalar Psi Project",
     "email": "legal@scalarpsi.com",

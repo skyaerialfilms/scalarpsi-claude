@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "scalarpsi",
   "displayName": "Scalar Ψ",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encrypt, decrypt and inspect .scalar files on your own computer: post-quantum recipient keys (X-Wing, ML-KEM-1024) and passphrase files, with passphrases typed into a dialog on your screen, never into the chat.",
   "author": {
     "name": "Scalar Psi Project",

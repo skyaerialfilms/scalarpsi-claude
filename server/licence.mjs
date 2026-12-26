@@ -15,12 +15,12 @@ import path from "node:path";
 import { createHash, randomBytes } from "node:crypto";
 import { ToolError } from "./paths.mjs";
 
-export const EXPECTED_LICENCE_WASM_SHA256 = "9262aac41117e3a198e5c857f2a11e6b1190ff2baa59da13f325c66a9f594e7f";
+export const EXPECTED_LICENCE_WASM_SHA256 = "a97d91bd3763e49327a5ac69b1ccf38a36d652701525560ef53028a1a0eadc0e";
 export const FREE_MONTHLY = 100;
 export const FREE_MAX_BYTES = 250 * 1024 * 1024;
 export const PRICING_URL = "https://scalarpsi.com/pricing/";
 
-const PAID = { foundry: ["personal", "team", "founding"], sanctum: ["developer", "starter", "business", "enterprise"] };
+const PAID = { foundry: ["personal", "pro", "team", "founding"], sanctum: ["developer", "starter", "business", "enterprise"] };
 
 function unset(v) {
   return v === undefined || v === null || v === "" || /^\$\{.*\}$/.test(v);

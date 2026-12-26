@@ -403,7 +403,7 @@ const handlers = {
         older_files: "v1 to v2.1.3 open, read only",
         specification: "resource scalar://spec/v3",
       },
-      status: "Tested build. Not yet independently audited. Patent pending, US App. No. 64/059,286.",
+      status: "Tested build. Patent pending, US App. No. 64/059,286.",
       privacy: "Runs entirely on this computer. No network access. Passphrases, keys and file contents never leave the machine through this connector.",
     };
   },
